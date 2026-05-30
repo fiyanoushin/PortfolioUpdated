@@ -1,0 +1,339 @@
+/* Cozy Minimalist Pinterest-style design tokens & CSS system */
+:root {
+  --bg-primary: #faf8f5;     /* Warm oatmeal / sand */
+  --bg-card: #ffffff;        /* Pure white */
+  --bg-secondary: #f4efea;   /* Slightly deeper warm cream */
+  
+  --text-primary: #2c2927;   /* Soft warm charcoal */
+  --text-secondary: #6e6965; /* Elegant warm gray */
+  --text-tertiary: #9c9690;  /* Muted clay gray */
+  
+  --accent-warm: #c77053;    /* Muted terracotta */
+  --accent-sage: #8fa393;    /* Muted sage green */
+  --accent-sand: #e6dfd5;    /* Soft beige outline */
+  
+  --gradient-soft: linear-gradient(135deg, #c77053 0%, #e0967e 100%);
+  
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, sans-serif;
+  
+  --shadow-aesthetic: 0 10px 30px rgba(44, 41, 39, 0.03);
+  --shadow-hover: 0 18px 45px rgba(44, 41, 39, 0.06);
+  --border-aesthetic: 1px solid rgba(44, 41, 39, 0.05);
+  
+  --transition-aesthetic: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition-aesthetic);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--accent-sand);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}
+
+/* Container */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Section Typo */
+.section-title {
+  font-size: 2.75rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  text-align: center;
+  margin-bottom: 0.75rem;
+}
+
+.section-subtitle {
+  color: var(--text-secondary);
+  text-align: center;
+  max-width: 500px;
+  margin: 0 auto 3rem auto;
+  font-size: 1rem;
+}
+
+/* Pinterest Card Panel */
+.pinterest-card {
+  background: var(--bg-card);
+  border-radius: 18px;
+  border: var(--border-aesthetic);
+  box-shadow: var(--shadow-aesthetic);
+  transition: var(--transition-aesthetic);
+  overflow: hidden;
+  padding: 1.75rem;
+}
+
+.pinterest-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(199, 112, 83, 0.15);
+}
+
+/* Pinterest Grid System */
+.pinterest-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+
+/* Buttons */
+.btn-aesthetic {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition-aesthetic);
+}
+
+.btn-aesthetic:hover {
+  background: var(--accent-warm);
+  transform: translateY(-2px);
+}
+
+.btn-aesthetic-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 24px;
+  background: transparent;
+  color: var(--text-primary);
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border: 1px solid var(--text-primary);
+  cursor: pointer;
+  transition: var(--transition-aesthetic);
+}
+
+.btn-aesthetic-secondary:hover {
+  background: rgba(44, 41, 39, 0.04);
+  transform: translateY(-2px);
+}
+
+/* Badges */
+.aesthetic-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  border: 1px solid rgba(44, 41, 39, 0.03);
+  transition: var(--transition-aesthetic);
+}
+
+.aesthetic-badge:hover {
+  background: var(--accent-sand);
+  color: var(--text-primary);
+}
+
+/* Typewriter blink styling */
+.cursor-blink {
+  animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* Modal style */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(44, 41, 39, 0.3);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition-aesthetic);
+  padding: 1.5rem;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-content {
+  background: var(--bg-card);
+  width: 100%;
+  max-width: 580px;
+  border-radius: 24px;
+  padding: 2.25rem;
+  border: var(--border-aesthetic);
+  box-shadow: 0 20px 60px rgba(44, 41, 39, 0.15);
+  transform: translateY(20px) scale(0.97);
+  transition: var(--transition-aesthetic);
+  position: relative;
+}
+
+.modal-overlay.active .modal-content {
+  transform: translateY(0) scale(1);
+}
+
+.modal-close {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  background: var(--bg-secondary);
+  border: none;
+  color: var(--text-primary);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition-aesthetic);
+}
+
+.modal-close:hover {
+  background: rgba(199, 112, 83, 0.1);
+  color: var(--accent-warm);
+}
+
+/* Form Styling */
+.form-input {
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--bg-secondary);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  outline: none;
+  transition: var(--transition-aesthetic);
+}
+
+.form-input:focus {
+  background: var(--bg-card);
+  border-color: var(--accent-warm);
+  box-shadow: 0 0 0 3px rgba(199, 112, 83, 0.08);
+}
+
+/* Custom Floating Toast */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  padding: 0.85rem 1.25rem;
+  background: var(--bg-card);
+  border: 1px solid var(--accent-sage);
+  color: var(--text-primary);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(44, 41, 39, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 3000;
+  transform: translateY(100px);
+  opacity: 0;
+  transition: var(--transition-aesthetic);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.toast.active {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Navigation items hover */
+.nav-link {
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+.nav-link:hover, .nav-link.active {
+  color: var(--text-primary);
+}
+
+/* Responsive grid overrides */
+.hero-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.about-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+}
+
+@media (min-width: 850px) {
+  .hero-layout {
+    grid-template-columns: 1.2fr 0.8fr;
+  }
+  .about-layout {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+  .contact-layout {
+    grid-template-columns: 0.9fr 1.1fr;
+  }
+}
